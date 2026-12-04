@@ -60,8 +60,12 @@ limitation bullet and `examples/showcase.md` no longer say remote images cannot 
   until the panel is reopened.
 
 ## Open / not done
-- Not merged to main, no version bump, no release. /Applications/MD Buddy.app is built from
-  this branch (still labelled 1.1.0).
+- 2026-12-03, Jeremy: "let's merge to main and bump the version (minor update) with a new
+  release". Version → 1.2.0 (project.yml and project.pbxproj), main fast-forwarded, tag
+  `v1.2.0`, release with MD-Buddy-1.2.0.zip (arm64, ad hoc signed, sha256 9b3841f8…054548f;
+  unpacked with unzip(1): signature verifies, the three sbpl rules are in the extension's
+  entitlements). The 1.2.0 build was not re-clicked in a live panel: it differs from the
+  verified build only by the version number.
 - `temporary-exception` entitlements are fine for the ad hoc signed build; the Mac App Store
   would question them (not a current distribution path).
 - Previews now make network requests for remote images/media when a file is previewed.
