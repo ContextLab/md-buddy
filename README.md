@@ -159,9 +159,10 @@ This removes `/Applications/MD Buddy.app`, unregisters the extension and resets 
   same for `.ts`, `.mts` and `.html`). MD Buddy leaves `.html`, `.csv`, `.svg`, `.plist` and
   `.xml` to the system's own previewers. Files with no extension (`README`, `LICENSE`) are plain text as far
   as macOS is concerned, so they get the system's text preview.
-- **Remote images.** Quick Look gives preview extensions no network access, so an image
-  loaded from `https://…` shows as a labelled placeholder with its alt text. Images stored
-  next to the file work.
+- **Remote images and media.** Images, video and audio loaded from `https://…` are fetched
+  when the preview opens, so the server they come from sees a request. One that cannot be
+  loaded (no connection, a dead link, a response that is not an image, an image over 16 MB)
+  shows as a labelled placeholder with its alt text.
 - **Diagrams.** Mermaid blocks appear as written, not drawn.
 - **Math coverage.** Math is typeset by KaTeX, which supports most but not all of the LaTeX
   that MathJax (used by Jupyter and GitHub) does. A formula KaTeX cannot parse is shown as its

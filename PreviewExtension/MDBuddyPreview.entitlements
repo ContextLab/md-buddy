@@ -4,12 +4,26 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
-	<!-- Remote images in Markdown (and WebKit's content process) need outgoing network access. -->
+	<!-- Remote images and media need outgoing network access. -->
 	<key>com.apple.security.network.client</key>
 	<true/>
 	<!-- Read-only access so images referenced next to the previewed file can be displayed. -->
 	<key>com.apple.security.files.user-selected.read-only</key>
 	<true/>
+	<!-- Quick Look runs preview extensions under its own sandbox profile
+	     (/System/Library/Sandbox/Profiles/quicklook-preview.sb), which ignores network.client
+	     and has no rule for opening URLs. That profile does evaluate these rules:
+	     1. (network-client): the app sandbox's own network rules, for the extension's URLSession.
+	     2. The mDNSResponder socket: WebKit's network process blocks its own network access
+	        when its host may not reach this socket (blockNetworkAccessIfNeeded), which is what
+	        stops srcset, video, audio and CSS url() loads.
+	     3. lsopen: lets a clicked link open in its default app (NSWorkspace.open). -->
+	<key>com.apple.security.temporary-exception.sbpl</key>
+	<array>
+		<string>(network-client)</string>
+		<string>(allow network-outbound (literal "/private/var/run/mDNSResponder"))</string>
+		<string>(allow lsopen)</string>
+	</array>
 	<key>com.apple.security.temporary-exception.files.absolute-path.read-only</key>
 	<array>
 		<string>/</string>

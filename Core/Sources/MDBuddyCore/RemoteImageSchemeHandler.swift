@@ -3,9 +3,11 @@ import WebKit
 
 /// Fetches remote images for the page from the host process.
 ///
-/// Quick Look does not give WebKit's own processes network access, so `<img src="https://…">`
-/// is rewritten to `mdbuddy-remote:https://…` (see `RemoteImages.rewrite`) and fetched here
-/// with URLSession instead. Only images are served, and responses are size-limited.
+/// `<img src="https://…">` is rewritten to `mdbuddy-remote:https://…` (see
+/// `RemoteImages.rewrite`) and fetched here with URLSession, without cookies. Only images are
+/// served, and responses are size-limited. Other remote content the page's CSP allows (srcset,
+/// video, audio) is loaded by WebKit itself. Both need the sandbox rules in the preview
+/// extension's entitlements: Quick Look's sandbox profile gives extensions no network access.
 public final class RemoteImageSchemeHandler: NSObject, WKURLSchemeHandler {
     public static let scheme = "mdbuddy-remote"
     static let maxBytes = 16 * 1024 * 1024
